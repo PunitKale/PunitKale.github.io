@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Punit Kale portfolio</title>
+<meta name="description" content="Punit Kale, final-year B.Tech IT student in Pune. Interactive data projects in Python, SQL, Power BI and Tableau.">
+<link rel="canonical" href="https://punitkale.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://punitkale.github.io/">
+<meta property="og:title" content="Punit Kale, data analytics portfolio">
+<meta property="og:description" content="Six interactive data projects in Python, SQL, Power BI and Tableau.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Ccircle cx=%275%27 cy=%275%27 r=%275%27 fill=%27%23ff4a1c%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..800&family=Mukta:wght@500&display=swap">
+<style>
+:root{--ink:#111;--hot:#ff4a1c;--line:#dcdcdc;--soft:#5c5c5c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.6 "Hanken Grotesk","Segoe UI",Arial,sans-serif;overflow-x:clip}
+::selection{background:var(--hot);color:var(--ink)}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+.in{max-width:1240px;margin:auto}
+section,footer{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+h2{font-size:clamp(30px,4vw,48px);font-weight:550;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+.btn{position:relative;overflow:hidden;z-index:0;min-height:46px;padding:0 20px;border:1.5px solid var(--ink);border-radius:999px;background:none;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:color .3s,transform .15s}
+.btn::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:115%;aspect-ratio:1;border-radius:50%;background:var(--hot);transform:translate(-50%,-50%) scale(0);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.btn:hover::before{transform:translate(-50%,-50%) scale(1)}.btn:hover{color:var(--ink)!important}}
+.btn:active{transform:scale(.95)}
+.btn.on,.btn[aria-pressed=true]{background:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:grab}
+#prog{position:fixed;z-index:5;top:0;left:0;right:0;height:4px}
+#prog i{display:block;height:100%;background:var(--hot);transform:scaleX(0);transform-origin:0 0}
+
+header{overflow:clip}
+.top{padding:14px max(5vw,16px) 0}
+nav{display:flex;flex-wrap:wrap;gap:0 24px}
+nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:550;text-decoration:none;background:linear-gradient(var(--hot),var(--hot)) no-repeat 0 78%/0 2px;transition:background-size .3s}
+nav a:hover{background-size:100% 2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:20px 4vw;min-height:clamp(340px,42vw,520px)}
+h1{font-size:clamp(56px,10vw,136px);font-weight:500;letter-spacing:-.045em;line-height:.95;cursor:default;user-select:none;display:flex;flex-wrap:wrap;gap:0 .24em}
+h1 span{display:inline-flex}
+h1 i{font-style:normal;transition:font-weight .25s}
+.hero p{font-size:clamp(18px,1.9vw,23px);line-height:1.45;max-width:31em;margin-block:22px 24px}
+#orb{position:relative;width:100%;max-width:460px;aspect-ratio:1;justify-self:end;display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#disc{position:absolute;inset:0;border-radius:50%;background:var(--hot);transition:transform .16s linear}
+#speed{position:relative;font-size:clamp(26px,3.4vw,44px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#trace{display:block;width:100%;height:clamp(130px,16vw,220px);touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+svg text{font:550 13px "Hanken Grotesk",Arial,sans-serif}
+.dash{padding:12px max(5vw,16px) 0}
+.dash .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:center}
+.dash input{accent-color:var(--hot)}
+.dash p{grid-column:1/-1;font-size:14.5px;color:var(--soft)}
+
+#index{padding-bottom:clamp(20px,3vw,40px)}
+#index ul{list-style:none;padding:0;margin-top:26px;border-bottom:1px solid var(--line)}
+#index a{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 34px;gap:4px 20px;align-items:center;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;transition:padding .35s cubic-bezier(.2,.8,.2,1)}
+#index b{font-size:clamp(21px,2.6vw,32px);font-weight:550;letter-spacing:-.02em;line-height:1.15}
+#index span{color:var(--soft);font-size:15.5px}
+#index i{width:14px;height:14px;border-radius:50%;background:var(--ink);justify-self:center;transition:transform .35s cubic-bezier(.2,1.6,.4,1),background .2s}
+#index a:is(:hover,:focus-visible){padding-inline-start:20px}
+#index a:is(:hover,:focus-visible) i{transform:scale(2.4);background:var(--hot)}
+
+.panel .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px 8vw;align-items:center}
+.panel:nth-of-type(odd) .copy{order:2}
+.copy p{margin-top:14px;max-width:58ch}
+.copy .tools{font-size:15px;color:var(--soft)}
+.copy .row{margin-top:20px}
+.toy p{font-weight:550;margin-block:12px}
+.num{font-size:clamp(58px,8.4vw,112px);font-weight:500;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums;display:block}
+
+#grid{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
+#grid i{aspect-ratio:1;border-radius:50%;background:#e4e4e4;transition:background .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+#grid i.f{background:var(--ink)}
+#grid i.a{background:var(--hot);transform:scale(1.12);transition-delay:calc(var(--i)*14ms)}
+#pile{position:relative;aspect-ratio:2}
+#pile i{position:absolute;left:0;top:0;width:5%;height:20%;padding:3px;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+#pile i::before{content:"";display:block;width:100%;height:100%;border-radius:40% 40% 40% 4px;background:#dedede}
+#pile i.n::before{background:var(--hot)}
+#dial{width:100%;max-width:440px;display:block}
+#needle{transform-origin:150px 150px;transition:transform 1.1s cubic-bezier(.3,1.5,.5,1)}
+#word{font:500 clamp(64px,11vw,140px)/1.15 Mukta,"Nirmala UI",sans-serif;color:var(--hot);background:none;border:0;padding:0;cursor:pointer;display:block;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+#word:hover{transform:translateX(12px)}
+.tyres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center}
+#tyre{width:100%;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+#track{width:100%;max-height:440px;display:block}
+#duel{display:block;width:100%;height:260px;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.lane{display:grid;grid-template-columns:70px minmax(0,1fr) 84px;gap:10px;align-items:center;font-weight:600;margin-top:6px}
+.lane i{height:18px;border-radius:9px;background:var(--hot);transform-origin:0 0;transition:transform .12s linear}
+.lane.g i{background:var(--ink)}
+.lane b{text-align:right;font-variant-numeric:tabular-nums}
+
+#hits{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#hits a{display:flex;align-items:end;min-height:96px;padding:14px 16px;background:var(--hot);border-radius:14px;font-weight:600;font-size:19px;line-height:1.15;text-decoration:none;transition:background .35s,color .35s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+#hits a:hover{transform:translateY(-5px)}
+#hits a.off{background:#f1f1f1;color:#6a6a6a;transform:scale(.96)}
+.facts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px 7vw;margin-top:64px}
+.facts h3{font-size:27px;font-weight:550;letter-spacing:-.02em;margin-bottom:14px}
+.facts dt{font-weight:650}
+.facts dd,.facts p{margin-bottom:14px}
+
+footer{position:relative;overflow:clip}
+footer::before{content:"";position:absolute;right:-8vw;bottom:-22vw;width:46vw;aspect-ratio:1;border-radius:50%;background:var(--hot)}
+footer .in{position:relative}
+footer ul{list-style:none;padding:0;margin-top:22px}
+footer li{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;border-top:1px solid var(--ink);padding-block:14px}
+footer li a{font-size:clamp(20px,3.4vw,40px);font-weight:500;letter-spacing:-.025em;line-height:1.15;text-decoration:none;overflow-wrap:anywhere;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+footer li a:hover{transform:translateX(14px)}
+footer .btn{background:#fff}
+@media(max-width:760px){.hero,.panel .in,.facts{grid-template-columns:minmax(0,1fr)}.hero{padding-top:20px}#orb{width:56vw;margin-top:-6px}.panel:nth-of-type(odd) .copy{order:0}#hits{grid-template-columns:repeat(2,minmax(0,1fr))}#index a{grid-template-columns:minmax(0,1fr) 34px}#index span{grid-row:2}#index i{grid-area:1/2/3}#grid{grid-template-columns:repeat(10,minmax(0,1fr));max-width:300px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true"><i></i></div>
+<header>
+  <div class="top"><div class="in">
+    <nav aria-label="Main"><a href="#index">Projects</a><a href="#skills">Skills and education</a><a href="#contact">Contact</a></nav>
+    <div class="hero">
+      <div>
+        <h1 aria-label="Punit Kale"></h1>
+        <p>I'm a final-year B.Tech IT student in Pune. I clean data, build dashboards and explain what the numbers say. I'm looking for a data analyst internship.</p>
+        <div class="row"><a class="btn on" href="#index">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
+      </div>
+      <div id="orb"><div id="disc"></div><b id="speed">342 km/h</b></div>
+    </div>
+  </div></div>
+  <svg id="trace" role="img" aria-label="Speed of Pierre Gasly's car around his fastest Monza qualifying lap, from about 70 to 342 km/h."></svg>
+  <div class="dash"><div class="in">
+    <button class="btn" id="play">Drive the lap</button>
+    <input type="range" id="pos" min="0" max="1000" value="80" aria-label="Position around the lap">
+    <p>The disc grows and shrinks with the car's speed. This is Pierre Gasly's fastest Monza qualifying lap, 2026, from my <a href="#monza">Monza project</a>. Distance is estimated from speed and time.</p>
+  </div></div>
+</header>
+
+<main>
+<section id="index"><div class="in">
+  <h2>Projects</h2>
+  <ul>
+    <li><a href="#coursera"><b>Coursera Insight</b><span>Power BI, DAX, Python, SQLite</span><i></i></a></li>
+    <li><a href="#cs2"><b>Counter-Strike 2 reviews</b><span>Python, NLTK, Tableau, Power BI</span><i></i></a></li>
+    <li><a href="#marathi"><b>Marathi emotion</b><span>scikit-learn, MahaBERT, Streamlit</span><i></i></a></li>
+    <li><a href="#pitwall"><b>Pitwall Analytics</b><span>Streamlit, Plotly, MySQL</span><i></i></a></li>
+    <li><a href="#aerolab"><b>AeroLab</b><span>Python, Flask, MySQL, Three.js</span><i></i></a></li>
+    <li><a href="#monza"><b>Monza telemetry</b><span>Pandas, Plotly, Streamlit</span><i></i></a></li>
+  </ul>
+</div></section>
+
+<section class="panel" id="coursera"><div class="in">
+  <div class="copy">
+    <h2>Which course ratings can you trust?</h2>
+    <p>I analysed 6,645 Coursera listings from 298 providers. A few listings hold a very large share of the reviews, so a high rating alone doesn't say much.</p>
+    <p>I built an 8-page Power BI report on a star schema, with review-weighted ratings, a course shortlist and a cost planner. A Pandas pipeline cleans the data, and 27 automated tests check it.</p>
+    <p class="tools">Power BI, DAX, Python, SQLite. The catalogue is a historical public dataset, and the pricing and revenue pages use simulated data.</p>
+  </div>
+  <div class="toy">
+    <span class="num" id="gnum">10%</span>
+    <p id="gtext">Take a guess: what share of all reviews belongs to the top 1% of rated listings?</p>
+    <div id="grid" aria-hidden="true"></div>
+    <input type="range" id="guess" min="1" max="100" value="10" aria-label="Your guess, in percent">
+    <button class="btn on" id="reveal">Show the answer</button>
+  </div>
+</div></section>
+
+<section class="panel" id="cs2"><div class="in">
+  <div class="copy">
+    <h2>What do long&#8209;time Counter&#8209;Strike&nbsp;2 players think?</h2>
+    <p>I collected 100,021 Steam reviews through the Steam API, cleaned the text and scored its sentiment. Casual players were mostly positive, while nearly half the reviews from players with 500+ hours were negative.</p>
+    <p>Overall net sentiment was +13.2. I showed the trends in Tableau and Power BI.</p>
+    <p class="tools">Python, NLTK VADER, Tableau, Power BI</p>
+    <div class="row"><a class="btn" href="https://github.com/PunitKale/cs2-sentiment-retention-analysis">Code on GitHub</a></div>
+  </div>
+  <div class="toy">
+    <span class="num" id="pnum" style="font-size:clamp(50px,7vw,92px)">? in 100</span>
+    <p>Each bubble stands for 1 in 100 reviews by players with 500+ hours. Orange ones are negative.</p>
+    <div id="pile" aria-hidden="true"></div>
+    <div class="row" style="margin-top:16px"><button class="btn on" id="sort">Sort the pile</button></div>
+  </div>
+</div></section>
+
+<section class="panel" id="marathi"><div class="in">
+  <div class="copy">
+    <h2>Teaching a computer to read emotion in Marathi</h2>
+    <p>This system detects sentiment and 48 emotions in Marathi text. It combines a classifier with a 55,027-entry lexicon and grammar rules for negation, intensifiers and sarcasm.</p>
+    <p>I also prepared nearly 15,000 complex sentences and fine-tuned MahaBERT on them. A Streamlit app accepts Devanagari or Roman script and explains each prediction.</p>
+    <p class="tools">Python, scikit-learn, MahaBERT, Streamlit</p>
+  </div>
+  <div class="toy">
+    <button id="word" lang="mr" aria-label="भावना, Marathi for emotion. Switches the dial.">भावना</button>
+    <svg id="dial" viewBox="0 0 300 172" aria-hidden="true">
+      <path d="M30 150A120 120 0 0 1 270 150" fill="none" stroke="#e6e6e6" stroke-width="34"/>
+      <path id="arc" d="M30 150A120 120 0 0 1 270 150" pathLength="100" fill="none" stroke="#111" stroke-width="34" stroke-dasharray="60.5 200" style="transition:stroke-dasharray 1s"/>
+      <g id="needle"><path d="M150 143L48 150L150 157Z" fill="#ff4a1c"/></g><circle cx="150" cy="150" r="13" fill="#111"/>
+    </svg>
+    <span class="num" id="mnum">60.5%</span>
+    <p id="mtext" aria-live="polite"></p>
+    <div class="row"><button class="btn" data-m="0">Before fine-tuning</button><button class="btn" data-m="1">After fine-tuning</button></div>
+  </div>
+</div></section>
+
+<section class="panel" id="pitwall"><div class="in">
+  <div class="copy">
+    <h2>Pitwall Analytics: which tyre, and for how long?</h2>
+    <p>A four-page dashboard for the 2023 and 2024 Formula 1 seasons, built on 51,024 recorded laps from 46 Grands Prix. It covers winning strategies, race pace, pit windows and tyre wear.</p>
+    <p>A scenario tool compares pit-stop plans from assumptions the user sets. Its results are labelled as estimates.</p>
+    <p class="tools">Python, Streamlit, Plotly, FastF1, MySQL, GitHub Actions</p>
+    <div class="row"><a class="btn" href="https://mlsmg4m6jvfrp6tt55kmaa.streamlit.app/">Open the dashboard</a><a class="btn" href="https://github.com/PunitKale/-Pitwall-Analytics-">Code on GitHub</a></div>
+  </div>
+  <div class="toy">
+    <div class="tyres">
+      <svg id="tyre" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="98" fill="#111"/><circle cx="100" cy="100" r="80" fill="none" stroke="var(--t)" stroke-width="9" stroke-dasharray="190 61.3"/>
+        <circle cx="100" cy="100" r="58" fill="#cfcfcf"/><circle cx="100" cy="100" r="50" fill="#2b2b2b"/>
+        <g id="spokes" stroke="#cfcfcf" stroke-width="9"></g><circle cx="100" cy="100" r="13" fill="var(--t)"/>
+      </svg>
+      <div aria-live="polite"><span class="num" id="tnum" style="font-size:clamp(42px,5.4vw,76px)"></span><p id="ttext"></p></div>
+    </div>
+    <div class="row" id="tb" style="margin-top:20px"></div>
+  </div>
+</div></section>
+
+<section class="panel" id="aerolab"><div class="in">
+  <div class="copy">
+    <h2>AeroLab: tune a car, then race the change</h2>
+    <p>Change the aero, tyre and weather settings, then compare a new setup with the baseline by lap and sector, in charts and a 3D replay.</p>
+    <p>A MySQL schema and automated checks catch missing values, duplicates and lap totals that don't add up.</p>
+    <p class="tools">Python, Flask, MySQL, Three.js. The circuit layouts are real and the vehicle data is simulated.</p>
+    <div class="row"><a class="btn" href="https://aero-lab.onrender.com/reports/dashboard">Open the demo</a><a class="btn" href="https://github.com/PunitKale/aero-lab">Code on GitHub</a></div>
+    <p style="font-size:14.5px">The free host can take about a minute to wake up.</p>
+  </div>
+  <div class="toy">
+    <svg id="track" viewBox="-20 -20 340 340" role="img" aria-label="Outline of the selected circuit"><path fill="none" stroke="#111" stroke-width="13" stroke-linejoin="round"/><path fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 6"/><circle r="9" fill="#ff4a1c" stroke="#fff" stroke-width="3"/></svg>
+    <p id="cname" aria-live="polite"></p>
+    <div class="row" id="cb"></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="stop">Pause the car</button></div>
+    <p style="font-size:13.5px;font-weight:400">The dot moves at a steady speed. Maps: Silverstone © OpenStreetMap contributors (ODbL); others from f1-circuits by Tomislav Bacinger (MIT).</p>
+  </div>
+</div></section>
+
+<section class="panel" id="monza"><div class="in">
+  <div class="copy">
+    <h2>Gasly against Russell, metre by metre</h2>
+    <p>This dashboard lines up two Monza qualifying laps by track position, so you can see where each driver brakes, lifts and gains speed.</p>
+    <p class="tools">Python, Pandas, Plotly, Streamlit</p>
+    <div class="row"><a class="btn" href="https://punitkale-pierre-gasly-monza-quali-analysis-2026-app-798d1n.streamlit.app/">Open the dashboard</a><a class="btn" href="https://github.com/PunitKale/Pierre-Gasly-Monza-Quali-Analysis-2026">Code on GitHub</a></div>
+  </div>
+  <div class="toy">
+    <svg id="duel" role="img" aria-label="Speed of Gasly and Russell around Monza"></svg>
+    <input type="range" id="dpos" min="0" max="1000" value="400" aria-label="Position around the lap">
+    <div class="lane g">Gasly<i id="gi"></i><b id="gs"></b></div>
+    <div class="lane">Russell<i id="ri"></i><b id="rs"></b></div>
+    <p id="dtext"></p>
+    <p style="font-size:13.5px;font-weight:400">Gasly's lap 17 and Russell's lap 16. Positions are estimated from speed and time and scaled to the 5,793 m circuit.</p>
+  </div>
+</div></section>
+
+<section id="skills"><div class="in">
+  <h2>Pick a skill, see where I used it</h2>
+  <div class="row" id="chips" style="margin-top:24px"></div>
+  <ul id="hits"></ul>
+  <div class="facts">
+    <div><h3>All skills</h3><dl>
+      <dt>Languages and databases</dt><dd>Python (Pandas, NumPy, Matplotlib), SQL (joins, window functions), MySQL, SQLite</dd>
+      <dt>Dashboards</dt><dd>Power BI (DAX, Power Query, data modelling), Tableau, Excel, Streamlit, Plotly</dd>
+      <dt>Analysis</dt><dd>Data cleaning and validation, exploratory analysis, KPI and trend analysis, reporting</dd>
+      <dt>Machine learning and tools</dt><dd>scikit-learn, NLP, BERT fine-tuning, REST APIs, Git, GitHub Actions, Jupyter</dd>
+    </dl></div>
+    <div><h3>Education</h3>
+      <p><b>B.Tech in Information Technology</b><br>Dr. Babasaheb Ambedkar Technological University, Lonere<br>Expected 2027, CGPA 7.10/10</p>
+      <p><b>Google Data Analytics</b><br>Google, 2026</p>
+      <p><b>Foundation Course on IR4.0 Technologies (TechSaksham)</b><br>Microsoft and SAP, 2025</p>
+      <p><b>Languages</b><br>English, Hindi, Marathi</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="in">
+  <h2>Contact</h2>
+  <ul>
+    <li><a href="mailto:punitkale77@gmail.com">punitkale77@gmail.com</a><button class="btn" data-copy="punitkale77@gmail.com" aria-label="Copy email">Copy</button></li>
+    <li><a href="https://www.linkedin.com/in/punit-kale">linkedin.com/in/punit-kale</a><button class="btn" data-copy="https://www.linkedin.com/in/punit-kale" aria-label="Copy LinkedIn link">Copy</button></li>
+    <li><a href="https://github.com/PunitKale">github.com/PunitKale</a><button class="btn" data-copy="https://github.com/PunitKale" aria-label="Copy GitHub link">Copy</button></li>
+  </ul>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const press=(list,on)=>list.forEach(b=>b.setAttribute('aria-pressed',b===on));
+
+// Telemetry: [distance in metres, km/h], every third sample
+const gas=[[30,303],[96,316],[149,325],[222,332],[297,337],[410,341],[467,342],[539,339],[595,338],[655,336],[726,334],[800,305],[845,203],[885,125],[904,98],[927,83],[944,79],[961,71],[972,82],[988,101],[1008,131],[1041,176],[1081,208],[1140,239],[1196,261],[1254,278],[1318,290],[1380,297],[1440,301],[1514,303],[1571,305],[1615,305],[1689,303],[1747,304],[1794,306],[1883,308],[1952,308],[2010,308],[2116,308],[2191,308],[2256,308],[2283,127],[2312,142],[2356,178],[2396,193],[2444,209],[2482,219],[2535,229],[2579,232],[2625,213],[2659,205],[2701,211],[2741,216],[2788,224],[2834,233],[2879,239],[2927,214],[2966,192],[3008,191],[3068,226],[3139,258],[3206,277],[3260,292],[3344,308],[3411,316],[3496,324],[3555,329],[3613,331],[3676,330],[3756,328],[3818,327],[3887,326],[3951,316],[4049,186],[4105,208],[4138,223],[4174,236],[4227,254],[4299,268],[4357,277],[4414,289],[4483,298],[4568,307],[4661,312],[4741,313],[4800,314],[4920,316],[4990,318],[5103,315],[5177,268],[5237,223],[5271,211],[5321,221],[5369,231],[5411,241],[5458,248],[5517,258],[5576,263],[5626,267],[5677,272],[5738,278],[5801,283]];
+const rus=[[26,303],[92,317],[175,329],[261,336],[347,341],[408,343],[496,342],[601,339],[684,338],[759,336],[830,239],[865,174],[894,119],[916,95],[934,80],[951,78],[965,69],[991,95],[1017,135],[1044,169],[1087,207],[1124,230],[1167,247],[1215,264],[1286,282],[1360,294],[1413,299],[1487,303],[1562,306],[1626,306],[1680,304],[1724,301],[1781,303],[1839,305],[1903,307],[1972,309],[2040,253],[2075,172],[2111,127],[2135,110],[2156,122],[2187,133],[2214,160],[2247,182],[2282,203],[2330,218],[2370,226],[2429,235],[2488,224],[2526,210],[2575,208],[2644,218],[2696,228],[2756,239],[2803,227],[2842,196],[2899,192],[2949,225],[2989,245],[3046,266],[3095,279],[3156,295],[3210,305],[3279,315],[3340,320],[3397,326],[3474,330],[3533,330],[3588,329],[3661,329],[3726,328],[3827,320],[3895,212],[3942,186],[3985,199],[4035,221],[4084,240],[4147,260],[4210,273],[4262,283],[4311,292],[4384,305],[4436,312],[4506,318],[4567,322],[4714,324],[4808,325],[4880,326],[4931,326],[4989,324],[5064,262],[5114,219],[5158,203],[5212,216],[5259,226],[5344,245],[5403,254],[5454,257],[5554,267],[5617,275],[5698,282],[5781,288]];
+const G=gas.map(([d,s])=>[d/5864,s]),R=rus.map(([d,s])=>[d/5781,s]);
+const at=(a,p)=>{let i=a.findIndex(q=>q[0]>=p);if(i<0)return a.at(-1)[1];if(!i)return a[0][1];const[x,s]=a[i-1],[y,t]=a[i];return s+(t-s)*(p-x)/(y-x)};
+const path=(a,X,Y)=>`0,${Y(a[0][1]).toFixed(1)} L`+a.map(([d,s])=>`${X(d).toFixed(1)},${Y(s).toFixed(1)}`).join(' L')+` L${X(1)},${Y(a.at(-1)[1]).toFixed(1)}`;
+const point=(svg,input,go)=>{const f=e=>{const r=svg.getBoundingClientRect();input.value=Math.max(0,Math.min(1000,(e.clientX-r.left)/r.width*1000));go()};svg.addEventListener('pointermove',f);svg.addEventListener('pointerdown',f)};
+
+// Name: letters get bolder near the pointer
+const h1=$('h1');
+h1.innerHTML=['Punit','Kale'].map(w=>`<span aria-hidden="true">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join('');
+const letters=$$('h1 i');
+h1.addEventListener('pointermove',e=>letters.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)/r.height;l.style.fontWeight=Math.round(Math.max(300,800-d*260))}));
+h1.addEventListener('pointerleave',()=>letters.forEach(l=>l.style.fontWeight=''));
+
+// Hero lap
+const tr=$('#trace'),pos=$('#pos'),play=$('#play');
+let tw=0,th=0,drive=0;
+const TY=s=>th-26-(s/342)*(th-60);
+const car=()=>{const p=pos.value/1000,s=at(G,p);$('#speed').textContent=Math.round(s)+' km/h';size();const c=tr.querySelector('g');if(c)c.setAttribute('transform',`translate(${p*tw},${TY(s)})`)};
+const size=()=>$('#disc').style.transform=`scale(${.36+.64*at(G,pos.value/1000)/342})`;
+const drawT=()=>{
+  tw=tr.clientWidth;th=tr.clientHeight;tr.setAttribute('viewBox',`0 0 ${tw} ${th}`);
+  const L=path(G,d=>d*tw,TY),wide=tw>620;
+  tr.innerHTML=`<path class="ln" d="M${L}" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>`+
+  [[961,71,wide?'First chicane':'Chicane 1'],[2283,127,wide?'Second chicane':'Chicane 2'],[4049,186,'Ascari'],[5271,211,wide?'Parabolica':'']].map(([d,s,t])=>`<text x="${d/5864*tw}" y="${TY(s)+24}" text-anchor="middle" fill="#111">${t}</text>`).join('')+
+  `<g><line y2="${th}" stroke="#ff4a1c" stroke-width="2"/><circle r="10" fill="#ff4a1c" stroke="#fff" stroke-width="4"/></g>`;
+  car();
+};
+const halt=()=>{cancelAnimationFrame(drive);drive=0;play.textContent='Drive the lap'};
+play.addEventListener('click',()=>{
+  if(drive)return halt();
+  if(pos.value>=995)pos.value=0;
+  let last=performance.now(),p=pos.value/1000;play.textContent='Stop';
+  const step=t=>{p+=Math.min(50,t-last)/1000*at(G,p)/3.6/5793*6;last=t;pos.value=p*1000;car();if(p>=1)halt();else drive=requestAnimationFrame(step)};
+  drive=requestAnimationFrame(step);
+});
+pos.addEventListener('input',()=>{halt();car()});
+point(tr,pos,()=>{halt();car()});
+
+// Coursera guess
+const grid=$('#grid'),guess=$('#guess'),rev=$('#reveal');
+grid.innerHTML='<i></i>'.repeat(100);
+const fill=(n,c)=>[...grid.children].forEach((t,i)=>t.className=i<n?c:'');
+const ask=()=>{fill(+guess.value,'f');$('#gnum').textContent=guess.value+'%';$('#gtext').textContent='Take a guess: what share of all reviews belongs to the top 1% of rated listings?';rev.textContent='Show the answer'};
+guess.addEventListener('input',ask);
+rev.addEventListener('click',()=>{
+  if(rev.textContent==='Guess again')return ask();
+  const off=Math.abs(guess.value-38.9);
+  fill(39,'a');$('#gnum').textContent='38.9%';rev.textContent='Guess again';
+  $('#gtext').textContent=`The top 1% of rated listings holds 38.9% of all reviews. You guessed ${guess.value}%, ${off<3?'which is very close.':off.toFixed(1)+' points away.'}`;
+});
+ask();
+
+// CS2 pile: a fixed shuffle, then sorted
+const pile=$('#pile'),sort=$('#sort');
+const mix=[...Array(100).keys()];let seed=7;
+for(let i=99;i>0;i--){seed=(seed*1103515245+12345)%2147483648;const j=seed%(i+1);[mix[i],mix[j]]=[mix[j],mix[i]]}
+pile.innerHTML=mix.map((_,i)=>`<i class="${i<47?'n':''}"></i>`).join('');
+let sorted=false;
+const lay=()=>{[...pile.children].forEach((b,i)=>{const k=sorted?Math.floor(i/5)+(i%5)*20:mix[i];b.style.transform=`translate(${k%20*100}%,${Math.floor(k/20)*100}%) rotate(${sorted?0:(i*37%50)-25}deg)`});sort.textContent=sorted?'Mix them up':'Sort the pile';$('#pnum').textContent=sorted?'47 in 100':'? in 100'};
+sort.addEventListener('click',()=>{sorted=!sorted;lay()});
+lay();
+
+// Marathi dial
+let m=0;const mb=$$('[data-m]');
+const dial=()=>{const v=[60.5,75.6][m];$('#needle').style.transform=`rotate(${v*1.8}deg)`;$('#arc').setAttribute('stroke-dasharray',v+' 200');$('#mnum').textContent=v+'%';$('#mtext').textContent=m?'accuracy on 3,000 held-out complex sentences: about 450 more correct than before.':'accuracy on 3,000 held-out complex sentences.';press(mb,mb[m])};
+mb.forEach(b=>b.addEventListener('click',()=>{m=+b.dataset.m;dial()}));
+$('#word').addEventListener('click',()=>{m=1-m;dial()});
+dial();
+
+// Pitwall tyres: laps counted from laps_master.csv
+const tyres=[['Hard','#ffffff',25479],['Medium','#ffd95a',17251],['Soft','#ff5a4a',5273],['Intermediate','#4fd18b',2901],['Wet','#5ab4ff',85]];
+$('#spokes').innerHTML=[0,36,72,108,144].map(a=>`<line x1="100" y1="52" x2="100" y2="148" transform="rotate(${a} 100 100)"/>`).join('');
+$('#tb').innerHTML=tyres.map(t=>`<button class="btn">${t[0]}</button>`).join('');
+const tb=$$('#tb button');let turn=0;
+const fit=i=>{const[n,c,l]=tyres[i];turn+=360;$('#tyre').style.setProperty('--t',c);$('#tyre').style.transform=`rotate(${turn}deg)`;$('#tnum').textContent=l.toLocaleString('en-US');$('#ttext').textContent=`laps on ${n.toLowerCase()} tyres, ${(l/510.24).toFixed(1)}% of all recorded laps`;press(tb,tb[i])};
+tb.forEach((b,i)=>b.addEventListener('click',()=>fit(i)));
+fit(0);
+
+// AeroLab circuits
+const circuits=[
+['Silverstone','5.89 km','63,215 68,209 73,203 77,197 82,190 87,184 92,178 97,172 101,165 106,159 111,153 117,148 125,148 133,149 141,150 148,150 156,149 163,145 169,140 175,135 181,130 187,125 194,126 197,134 199,141 204,146 209,140 212,133 213,125 214,118 210,111 205,105 199,100 193,95 187,89 181,84 176,79 170,74 164,68 158,63 152,58 146,52 141,47 135,42 129,37 121,34 114,36 110,43 110,50 107,58 100,61 93,58 91,50 94,43 97,36 101,29 105,22 110,16 116,11 123,8 131,6 139,5 146,4 154,3 162,3 170,2 178,1 186,0 193,0 201,0 209,1 215,6 218,13 221,20 223,28 225,36 226,43 227,51 227,59 228,67 228,75 228,83 229,90 232,98 236,105 236,112 233,120 231,127 230,135 233,142 238,148 239,156 236,163 230,167 223,171 217,176 213,183 209,190 206,197 202,204 198,211 194,218 191,225 187,232 183,239 180,246 176,253 172,260 168,266 164,273 160,280 156,286 151,293 145,298 138,300 130,297 125,292 121,285 117,278 113,271 108,265 103,259 97,254 92,248 87,242 81,243 74,247 68,242 63,236 60,228 60,221'],
+['Monza','5.79 km','68,190 73,131 76,106 77,104 80,104 82,102 78,88 78,84 77,81 78,77 79,60 80,57 80,54 81,51 82,48 84,45 86,42 88,39 91,36 95,33 98,30 102,28 106,26 111,24 116,23 121,22 127,21 149,20 175,18 178,17 179,14 180,12 185,11 189,10 195,8 220,0 227,0 229,1 231,4 233,7 233,9 234,21 236,41 236,44 235,46 233,47 217,56 203,63 195,68 191,70 187,73 183,76 181,78 166,90 156,100 134,119 121,131 118,133 118,136 119,139 119,144 118,146 117,148 116,150 114,152 110,156 109,160 107,171 106,182 95,287 95,291 93,294 91,297 89,298 87,299 84,300 80,299 76,297 72,294 70,292 68,290 67,287 65,282 63,276 63,250 63,242 64,233 67,203'],
+['Spa','7.00 km','113,31 96,2 96,1 98,0 100,0 106,3 119,9 125,13 132,18 138,23 142,28 167,58 169,60 172,62 178,65 180,67 182,71 184,77 185,83 186,87 188,90 200,109 208,122 211,130 213,136 223,171 238,223 242,236 242,240 240,242 236,245 234,248 233,250 234,252 237,266 237,268 236,271 234,273 232,274 198,299 196,299 193,300 189,297 187,293 187,291 189,287 206,276 208,273 209,269 202,250 200,243 196,219 194,206 192,201 189,197 186,196 181,194 172,193 168,194 162,196 159,198 156,201 154,204 152,208 143,229 136,248 134,251 132,253 129,255 124,256 119,254 116,252 111,250 108,251 105,252 102,255 100,257 86,279 85,281 81,282 77,281 67,274 61,270 59,266 57,261 57,255 58,253 60,249 62,244 65,238 68,233 74,227 83,218 88,214 93,211 117,199 123,194 129,188 134,179 137,174 143,161 144,155 144,147 140,139 137,129 132,116 130,106 129,97 127,77 128,75 135,75 137,73 136,71 128,59'],
+['Suzuka','5.81 km','256,155 274,177 296,204 299,209 300,212 299,217 297,225 295,227 292,229 290,230 285,229 282,227 280,223 267,203 264,201 259,200 253,200 249,199 245,195 241,182 238,176 233,173 230,173 222,173 216,171 212,166 210,161 211,156 215,146 215,139 212,134 206,131 202,128 198,127 192,126 184,126 179,127 172,131 164,138 150,155 147,157 127,159 124,157 123,154 120,142 116,117 115,111 115,106 117,101 121,93 121,91 119,90 117,89 114,92 109,100 103,110 99,114 93,118 89,120 83,120 77,121 68,119 62,118 56,115 49,111 42,106 36,99 34,95 29,81 25,73 20,70 14,70 7,71 2,74 0,79 0,84 3,88 7,92 15,99 27,107 40,114 52,120 63,124 88,133 112,141 127,146 133,146 141,143 149,138 154,135 161,127 172,117 177,114 181,111 184,114 188,116 191,114 196,110 203,108 211,109 218,112 226,119 230,123'],
+['Monaco','3.34 km','184,58 184,52 188,46 193,39 220,3 222,0 228,0 232,5 232,14 235,19 240,27 244,31 247,29 247,25 244,23 237,14 236,10 238,7 246,4 255,1 260,0 263,5 262,25 259,46 256,60 252,69 246,80 238,89 228,101 213,110 204,114 187,122 176,126 159,130 142,133 141,138 137,140 130,139 98,143 82,145 68,147 60,150 55,161 52,171 51,178 51,193 54,197 60,202 62,208 66,233 67,241 64,244 61,247 61,251 64,259 69,270 74,276 79,282 88,286 91,289 93,293 90,296 81,299 72,300 67,298 66,291 59,282 53,271 50,263 43,238 39,222 38,210 36,194 36,184 38,168 41,157 42,147 43,143 50,140 61,139 78,137 98,131 120,126 132,123 148,116 155,113 174,110 187,107 197,98 201,89 200,80 196,71 189,65']];
+const tk=$('#track'),[pa,pb]=tk.querySelectorAll('path'),dot=tk.querySelector('circle');
+$('#cb').innerHTML=circuits.map(c=>`<button class="btn">${c[0]}</button>`).join('');
+const cb=$$('#cb button');let len=1,far=0,go=!still,seen=false,prev=0,loop=0;
+const place=()=>{const q=pa.getPointAtLength(far%len);dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y)};
+const lapit=t=>{far+=Math.min(50,t-prev)*.11;prev=t;place();loop=go&&seen?requestAnimationFrame(lapit):0};
+const run=()=>{if(go&&seen&&!loop){prev=performance.now();loop=requestAnimationFrame(lapit)}$('#stop').textContent=go?'Pause the car':'Start the car'};
+const show=i=>{const d='M'+circuits[i][2].replaceAll(' ','L')+'Z';pa.setAttribute('d',d);pb.setAttribute('d',d);len=pa.getTotalLength();far=0;place();$('#cname').textContent=`${circuits[i][0]}, ${circuits[i][1]}`;press(cb,cb[i])};
+cb.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+$('#stop').addEventListener('click',()=>{go=!go;run()});
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()});io.observe(tk);
+show(0);run();
+
+// Monza comparison
+const du=$('#duel'),dp=$('#dpos');let dw=0;const dh=260,DY=s=>dh-6-(s-50)/300*(dh-34);
+const duel=()=>{
+  const p=dp.value/1000,a=Math.round(at(G,p)),b=Math.round(at(R,p)),x=p*dw,g=du.querySelector('g');
+  if(g)g.innerHTML=`<line x1="${x}" x2="${x}" y2="${dh}" stroke="#111" stroke-width="2"/><circle cx="${x}" cy="${DY(b)}" r="7" fill="#ff4a1c" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${DY(a)}" r="7" fill="#111" stroke="#fff" stroke-width="2"/>`;
+  $('#gs').textContent=a+' km/h';$('#rs').textContent=b+' km/h';
+  $('#gi').style.transform=`scaleX(${a/345})`;$('#ri').style.transform=`scaleX(${b/345})`;
+  const gap=p>1952/5864&&p<2312/5864;$('#dtext').textContent=gap?"Gasly's speed reading looks frozen here, so this stretch can't be compared.":`About ${Math.round(p*5793).toLocaleString('en-US')} m in: ${a===b?'the same speed.':`${a>b?'Gasly':'Russell'} is ${Math.abs(a-b)} km/h faster.`}`;
+};
+const drawD=()=>{dw=du.clientWidth;du.setAttribute('viewBox',`0 0 ${dw} ${dh}`);du.innerHTML=[[R,'#ff4a1c'],[G,'#111']].map(([a,c])=>`<path d="M${path(a,d=>d*dw,DY)}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`).join('')+'<g></g>';duel()};
+dp.addEventListener('input',duel);point(du,dp,duel);
+
+// Skill finder
+const projects=[['Coursera Insight','coursera','#ffd95a'],['Counter-Strike 2 reviews','cs2','#ff7548'],['Marathi emotion','marathi','#c8b5ff'],['Pitwall Analytics','pitwall','#a99cff'],['AeroLab','aerolab','#8fd6ff'],['Monza telemetry','monza','#ff8fc4']];
+const skills={Python:[0,1,2,3,4,5],SQL:[0,3,4],'Power BI':[0,1],Tableau:[1],Pandas:[0,1,3,5],Streamlit:[2,3,5],Plotly:[3,5],MySQL:[3,4],NLP:[1,2],'Machine learning':[2],'GitHub Actions':[3]};
+$('#hits').innerHTML=projects.map(p=>`<li><a href="#${p[1]}" style="--c:${p[2]}">${p[0]}</a></li>`).join('');
+$('#chips').innerHTML=Object.keys(skills).map(s=>`<button class="btn">${s}</button>`).join('');
+const chips=$$('#chips button'),hits=$$('#hits a');
+const pick=b=>{const on=skills[b.textContent];hits.forEach((h,i)=>h.classList.toggle('off',!on.includes(i)));press(chips,b)};
+chips.forEach(b=>b.addEventListener('click',()=>pick(b)));
+pick(chips[1]);
+
+// Copy buttons and progress bar
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch{b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy',1800)}));
+const bar=$('#prog i'),prog=()=>bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
+addEventListener('scroll',prog,{passive:true});
+
+const ro=new ResizeObserver(()=>{if(tr.clientWidth!==tw||tr.clientHeight!==th)drawT();if(du.clientWidth!==dw)drawD();prog()});
+ro.observe(tr);ro.observe(du);drawT();drawD();
+}
+</script>
+<script>
+{
+// Motion: everything is visible without it
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,all=s=>[...document.querySelectorAll(s)];
+all('#grid i').forEach((t,i)=>t.style.setProperty('--i',i));
+if(!calm){
+  const ease='cubic-bezier(.2,.8,.2,1)';
+  all('h1 i').forEach((l,i)=>l.animate([{transform:'translateY(60%)',opacity:0},{transform:'none',opacity:1}],{duration:800,delay:i*45,easing:ease,fill:'backwards'}));
+  document.querySelector('#orb').animate([{scale:0},{scale:1}],{duration:1100,easing:'cubic-bezier(.2,1.3,.4,1)'});
+  const line=document.querySelector('#trace .ln');
+  if(line){const n=line.getTotalLength();line.animate([{strokeDasharray:`0 ${n}`},{strokeDasharray:`${n} 0`}],{duration:1800,easing:'ease-in-out'})}
+  const orb=document.querySelector('#orb');
+  document.querySelector('header').addEventListener('pointermove',e=>orb.style.transform=`translate(${(e.clientX/innerWidth-.5)*-46}px,${(e.clientY/innerHeight-.5)*-34}px)`);
+  const enter=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    enter.unobserve(e.target);
+    if(e.boundingClientRect.top<0)return;
+    e.target.animate([{opacity:0,transform:'translateY(44px)'},{opacity:1,transform:'none'}],{duration:800,easing:ease,delay:(e.target.dataset.d||0)*70,fill:'backwards'});
+    if(e.target.id==='dial')setTimeout(()=>document.querySelector('[data-m="1"]').click(),900);
+  }),{threshold:0});
+  ['#index li','.copy>*','.toy>*','#chips .btn','#hits li','footer li','main h2'].forEach(s=>all(s).forEach(el=>{el.dataset.d=Math.min(6,[...el.parentNode.children].indexOf(el));enter.observe(el)}));
+  const pop=new MutationObserver(ms=>ms.forEach(m=>m.target.animate([{transform:'translateY(16px)',opacity:.2},{transform:'none',opacity:1}],{duration:420,easing:ease})));
+  all('#pnum,#mnum,#tnum').forEach(n=>pop.observe(n,{childList:true}));
+}
+}
+</script>
+</body>
+</html>
