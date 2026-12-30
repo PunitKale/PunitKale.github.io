@@ -29,7 +29,7 @@ a{color:inherit;text-underline-offset:4px}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--hot);outline-offset:4px}
 .in{max-width:1240px;margin:auto}
-section,footer{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+section,footer{padding:clamp(48px,6vw,84px) max(5vw,16px)}
 h2{font-size:clamp(30px,4vw,48px);font-weight:550;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
 .btn{position:relative;overflow:hidden;z-index:0;min-height:46px;padding:0 20px;border:1.5px solid var(--ink);border-radius:999px;background:none;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:color .3s,transform .15s}
 .btn::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:115%;aspect-ratio:1;border-radius:50%;background:var(--hot);transform:translate(-50%,-50%) scale(0);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
@@ -62,13 +62,26 @@ svg text{font:550 13px "Hanken Grotesk",Arial,sans-serif}
 .dash p{grid-column:1/-1;font-size:14.5px;color:var(--soft)}
 
 #index{padding-bottom:clamp(20px,3vw,40px)}
-#index ul{list-style:none;padding:0;margin-top:26px;border-bottom:1px solid var(--line)}
-#index a{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 34px;gap:4px 20px;align-items:center;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;transition:padding .35s cubic-bezier(.2,.8,.2,1)}
-#index b{font-size:clamp(21px,2.6vw,32px);font-weight:550;letter-spacing:-.02em;line-height:1.15}
-#index span{color:var(--soft);font-size:15.5px}
-#index i{width:14px;height:14px;border-radius:50%;background:var(--ink);justify-self:center;transition:transform .35s cubic-bezier(.2,1.6,.4,1),background .2s}
-#index a:is(:hover,:focus-visible){padding-inline-start:20px}
-#index a:is(:hover,:focus-visible) i{transform:scale(2.4);background:var(--hot)}
+#chips{margin-top:24px}
+#found{margin-top:16px;color:var(--soft);font-size:15.5px}
+#bento{position:relative;height:690px;margin:18px -12px 0 0;list-style:none;padding:0}
+#bento li{position:absolute;left:calc(var(--l)*1%);top:calc(var(--t)*1%);width:calc(var(--w)*1% - 12px);height:calc(var(--h)*1% - 12px);container-type:size;transition:left .75s var(--e),top .75s var(--e),width .75s var(--e),height .75s var(--e);--e:cubic-bezier(.3,1.15,.4,1)}
+.tile{--c:var(--hot);--g:#d2d2d2;position:relative;isolation:isolate;display:flex;flex-direction:column;height:100%;padding:20px 22px;border-radius:22px;background:#f4f4f4;overflow:hidden;text-decoration:none;transition:background .4s,color .4s}
+.tile::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:240cqmax;aspect-ratio:1;border-radius:50%;background:var(--hot);transform:translate(-50%,-50%) scale(0);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tile b{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.tile .big{margin-top:auto;font-size:clamp(38px,11cqw,92px);font-weight:500;letter-spacing:-.045em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile .say{margin-top:8px;font-size:15.5px;line-height:1.35;max-width:30ch;color:#444;transition:color .3s}
+.tile svg{position:absolute;right:22px;top:50%;width:42cqw;height:calc(100cqh - 56px);transform:translateY(-50%);overflow:visible}
+.tile svg *{transition:fill .3s,stroke .3s}
+@media(hover:hover){.tile:hover::before{transform:translate(-50%,-50%) scale(1)}.tile:hover{--c:#fff;--g:#c93206;color:var(--ink)}.tile:hover .say{color:var(--ink)}}
+.tile:focus-visible{outline-offset:-5px;outline-color:var(--ink)}
+.off .tile{background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--soft)}
+.off .tile .say{display:none}
+.off .tile svg{display:none}
+@container (min-width:381px){.tile .say{max-width:min(30ch,46cqw)}}
+@container (max-width:380px){.tile svg{width:32cqw;height:66px;top:54px;transform:none}}
+@container (max-width:250px){.tile svg{display:none}}
+@container (max-height:170px){.tile{justify-content:center;padding-block:12px}.tile .big,.tile .say{display:none}}
 
 .panel .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px 8vw;align-items:center}
 .panel:nth-of-type(odd) .copy{order:2}
@@ -99,11 +112,7 @@ svg text{font:550 13px "Hanken Grotesk",Arial,sans-serif}
 .lane.g i{background:var(--ink)}
 .lane b{text-align:right;font-variant-numeric:tabular-nums}
 
-#hits{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#hits a{display:flex;align-items:end;min-height:96px;padding:14px 16px;background:var(--hot);border-radius:14px;font-weight:600;font-size:19px;line-height:1.15;text-decoration:none;transition:background .35s,color .35s,transform .35s cubic-bezier(.2,1.6,.4,1)}
-#hits a:hover{transform:translateY(-5px)}
-#hits a.off{background:#f1f1f1;color:#6a6a6a;transform:scale(.96)}
-.facts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px 7vw;margin-top:64px}
+.facts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px 7vw;margin-top:34px}
 .facts h3{font-size:27px;font-weight:550;letter-spacing:-.02em;margin-bottom:14px}
 .facts dt{font-weight:650}
 .facts dd,.facts p{margin-bottom:14px}
@@ -116,7 +125,13 @@ footer li{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-co
 footer li a{font-size:clamp(20px,3.4vw,40px);font-weight:500;letter-spacing:-.025em;line-height:1.15;text-decoration:none;overflow-wrap:anywhere;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 footer li a:hover{transform:translateX(14px)}
 footer .btn{background:#fff}
-@media(max-width:760px){.hero,.panel .in,.facts{grid-template-columns:minmax(0,1fr)}.hero{padding-top:20px}#orb{width:56vw;margin-top:-6px}.panel:nth-of-type(odd) .copy{order:0}#hits{grid-template-columns:repeat(2,minmax(0,1fr))}#index a{grid-template-columns:minmax(0,1fr) 34px}#index span{grid-row:2}#index i{grid-area:1/2/3}#grid{grid-template-columns:repeat(10,minmax(0,1fr));max-width:300px}}
+/* Dot grid, click spark */
+footer{isolation:isolate}
+#dots{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.spark{position:fixed;z-index:9;width:0;height:0;pointer-events:none}
+.spark i{position:absolute;left:-1.5px;top:-6px;width:3px;height:12px;border-radius:2px;background:var(--ink)}
+.spark i:nth-child(odd){background:var(--hot)}
+@media(max-width:760px){.hero,.panel .in,.facts{grid-template-columns:minmax(0,1fr)}.hero{padding-top:20px}#orb{width:56vw;margin-top:-6px}.panel:nth-of-type(odd) .copy{order:0}#bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;height:auto;margin-right:0}#bento li{position:static;width:auto;height:178px;grid-column:span 2}#bento li.half{grid-column:span 1}#bento li.off{height:74px;grid-column:span 1;order:2}.tile{padding:16px 18px;border-radius:18px}.tile b{font-size:17px}.tile .big{font-size:clamp(32px,13cqw,46px)}.tile .say{font-size:14px;max-width:none}.off .tile b{font-size:15px}#grid{grid-template-columns:repeat(10,minmax(0,1fr));max-width:300px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
 </style>
 </head>
@@ -128,7 +143,7 @@ footer .btn{background:#fff}
     <div class="hero">
       <div>
         <h1 aria-label="Punit Kale"></h1>
-        <p>I'm a final-year B.Tech IT student in Pune. I clean data, build dashboards and explain what the numbers say. I'm looking for a data analyst internship.</p>
+        <p>I'm a final-year B.Tech IT student in Pune. I clean data, build dashboards and explain what the numbers say. I'm looking for a data analyst internship from January 2027, in any city or remote.</p>
         <div class="row"><a class="btn on" href="#index">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
       </div>
       <div id="orb"><div id="disc"></div><b id="speed">342 km/h</b></div>
@@ -145,14 +160,9 @@ footer .btn{background:#fff}
 <main>
 <section id="index"><div class="in">
   <h2>Projects</h2>
-  <ul>
-    <li><a href="#coursera"><b>Coursera Insight</b><span>Power BI, DAX, Python, SQLite</span><i></i></a></li>
-    <li><a href="#cs2"><b>Counter-Strike 2 reviews</b><span>Python, NLTK, Tableau, Power BI</span><i></i></a></li>
-    <li><a href="#marathi"><b>Marathi emotion</b><span>scikit-learn, MahaBERT, Streamlit</span><i></i></a></li>
-    <li><a href="#pitwall"><b>Pitwall Analytics</b><span>Streamlit, Plotly, MySQL</span><i></i></a></li>
-    <li><a href="#aerolab"><b>AeroLab</b><span>Python, Flask, MySQL, Three.js</span><i></i></a></li>
-    <li><a href="#monza"><b>Monza telemetry</b><span>Pandas, Plotly, Streamlit</span><i></i></a></li>
-  </ul>
+  <div class="row" id="chips" role="group" aria-label="Show projects by skill"></div>
+  <p id="found" aria-live="polite"></p>
+  <ul id="bento"></ul>
 </div></section>
 
 <section class="panel" id="coursera"><div class="in">
@@ -264,9 +274,7 @@ footer .btn{background:#fff}
 </div></section>
 
 <section id="skills"><div class="in">
-  <h2>Pick a skill, see where I used it</h2>
-  <div class="row" id="chips" style="margin-top:24px"></div>
-  <ul id="hits"></ul>
+  <h2>Skills and education</h2>
   <div class="facts">
     <div><h3>All skills</h3><dl>
       <dt>Languages and databases</dt><dd>Python (Pandas, NumPy, Matplotlib), SQL (joins, window functions), MySQL, SQLite</dd>
@@ -410,15 +418,38 @@ const duel=()=>{
 const drawD=()=>{dw=du.clientWidth;du.setAttribute('viewBox',`0 0 ${dw} ${dh}`);du.innerHTML=[[R,'#ff4a1c'],[G,'#111']].map(([a,c])=>`<path d="M${path(a,d=>d*dw,DY)}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`).join('')+'<g></g>';duel()};
 dp.addEventListener('input',duel);point(du,dp,duel);
 
-// Skill finder
-const projects=[['Coursera Insight','coursera','#ffd95a'],['Counter-Strike 2 reviews','cs2','#ff7548'],['Marathi emotion','marathi','#c8b5ff'],['Pitwall Analytics','pitwall','#a99cff'],['AeroLab','aerolab','#8fd6ff'],['Monza telemetry','monza','#ff8fc4']];
-const skills={Python:[0,1,2,3,4,5],SQL:[0,3,4],'Power BI':[0,1],Tableau:[1],Pandas:[0,1,3,5],Streamlit:[2,3,5],Plotly:[3,5],MySQL:[3,4],NLP:[1,2],'Machine learning':[2],'GitHub Actions':[3]};
-$('#hits').innerHTML=projects.map(p=>`<li><a href="#${p[1]}" style="--c:${p[2]}">${p[0]}</a></li>`).join('');
+// Project tiles: picking a skill rearranges them
+const wave=(a,c,w)=>`<path d="M${a.map(([d,s])=>`${(d*300).toFixed(1)},${(150-(s-50)/300*140).toFixed(1)}`).join('L')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+const tiles=[
+['Coursera Insight','coursera','38.9%','of all reviews belong to the top 1% of rated listings',
+ `<svg viewBox="0 0 200 200">${[...Array(100).keys()].map(i=>`<circle cx="${i%10*20+10}" cy="${Math.floor(i/10)*20+10}" r="7" fill="var(${i<39?'--c':'--g'})"/>`).join('')}</svg>`],
+['Counter-Strike 2 reviews','cs2','47%','of reviews by players with 500+ hours are negative',
+ `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="none" stroke="var(--g)" stroke-width="36"/><circle cx="100" cy="100" r="78" fill="none" stroke="var(--c)" stroke-width="36" pathLength="100" stroke-dasharray="47 53" transform="rotate(-90 100 100)"/></svg>`],
+['Marathi emotion','marathi','75.6%','accuracy after fine-tuning, up from 60.5%',
+ `<svg viewBox="0 0 200 200"><rect x="14" y="${200-121}" width="74" height="121" rx="12" fill="var(--g)"/><rect x="112" y="${200-151.2}" width="74" height="151.2" rx="12" fill="var(--c)"/></svg>`],
+['Pitwall Analytics','pitwall','51,024','Formula 1 laps from 46 races, sorted by tyre',
+ `<svg viewBox="0 0 300 200">${tyres.map(([,,l],i)=>{const h=Math.max(3,l/25479*190);return`<rect x="${i*60+6}" y="${200-h}" width="48" height="${h}" rx="${Math.min(10,h/2)}" fill="var(${i?'--g':'--c'})"/>`}).join('')}</svg>`],
+['AeroLab','aerolab','5 circuits','to test car setups on, using simulated vehicle data',
+ `<svg viewBox="-10 -10 260 325"><path d="M${circuits[0][2].replaceAll(' ','L')}Z" fill="none" stroke="#111" stroke-width="10" stroke-linejoin="round"/><circle cx="63" cy="215" r="13" fill="var(--c)"/></svg>`],
+['Monza telemetry','monza','2 laps','compared metre by metre: Gasly against Russell',
+ `<svg viewBox="0 0 300 160" preserveAspectRatio="none">${wave(R,'var(--c)',4)}${wave(G,'#111',4)}</svg>`]];
+const skills={All:[0,1,2,3,4,5],Python:[0,1,2,3,4,5],SQL:[0,3,4],'Power BI':[0,1],Tableau:[1],Pandas:[0,1,3,5],Streamlit:[2,3,5],Plotly:[3,5],MySQL:[3,4],NLP:[1,2],'Machine learning':[2],'GitHub Actions':[3]};
+// Each box is [column, row, width, height] on a 12 by 6 grid
+const boxes={1:[[0,0,9,6]],2:[[0,0,9,3],[0,3,9,3]],3:[[0,0,9,3],[0,3,5,3],[5,3,4,3]],4:[[0,0,5,3],[5,0,4,3],[0,3,4,3],[4,3,5,3]],6:[[0,0,7,4],[7,0,5,2],[7,2,5,2],[0,4,4,2],[4,4,3,2],[7,4,5,2]]};
+$('#bento').innerHTML=tiles.map(([n,id,b,s,svg])=>`<li><a class="tile" href="#${id}"><b>${n}</b><span class="big">${b}</span><span class="say">${s}</span>${svg.replace('<svg','<svg aria-hidden="true"')}</a></li>`).join('');
 $('#chips').innerHTML=Object.keys(skills).map(s=>`<button class="btn">${s}</button>`).join('');
-const chips=$$('#chips button'),hits=$$('#hits a');
-const pick=b=>{const on=skills[b.textContent];hits.forEach((h,i)=>h.classList.toggle('off',!on.includes(i)));press(chips,b)};
+const chips=$$('#chips button'),cells=$$('#bento li');
+const pick=b=>{
+  const name=b.textContent,on=skills[name],rest=tiles.map((_,i)=>i).filter(i=>!on.includes(i));
+  const put=(i,[x,y,w,h])=>{const c=cells[i];[['--l',x/12],['--t',y/6],['--w',w/12],['--h',h/6]].forEach(([k,v])=>c.style.setProperty(k,(v*100).toFixed(3)))};
+  on.forEach((i,k)=>{const q=boxes[on.length][k];put(i,name==='Python'?[12-q[0]-q[2],q[1],q[2],q[3]]:q);cells[i].className=on.length===6&&(k===2||k===3)?'half':''});
+  rest.forEach((i,k)=>{put(i,[9,k*6/rest.length,3,6/rest.length]);cells[i].className='off'});
+  $('#found').textContent=name==='All'?'Six projects. Pick a skill to see where I used it.':name==='Python'?'I used Python in all six projects.':`${name}: ${on.map(i=>tiles[i][0]).join(', ')}.`;
+  press(chips,b);
+};
 chips.forEach(b=>b.addEventListener('click',()=>pick(b)));
-pick(chips[1]);
+pick(chips[0]);
+$$('.tile').forEach(a=>['pointerenter','pointerleave'].forEach(k=>a.addEventListener(k,e=>{const r=a.getBoundingClientRect();a.style.setProperty('--x',e.clientX-r.left+'px');a.style.setProperty('--y',e.clientY-r.top+'px')})));
 
 // Copy buttons and progress bar
 $$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch{b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy',1800)}));
@@ -449,9 +480,57 @@ if(!calm){
     e.target.animate([{opacity:0,transform:'translateY(44px)'},{opacity:1,transform:'none'}],{duration:800,easing:ease,delay:(e.target.dataset.d||0)*70,fill:'backwards'});
     if(e.target.id==='dial')setTimeout(()=>document.querySelector('[data-m="1"]').click(),900);
   }),{threshold:0});
-  ['#index li','.copy>*','.toy>*','#chips .btn','#hits li','footer li','main h2'].forEach(s=>all(s).forEach(el=>{el.dataset.d=Math.min(6,[...el.parentNode.children].indexOf(el));enter.observe(el)}));
+  all('#bento .tile').forEach((el,i)=>el.dataset.d=i);
+  ['#bento .tile','.copy>*','.toy>*','#chips .btn','footer li','main h2'].forEach(s=>all(s).forEach(el=>{el.dataset.d??=Math.min(6,[...el.parentNode.children].indexOf(el));enter.observe(el)}));
   const pop=new MutationObserver(ms=>ms.forEach(m=>m.target.animate([{transform:'translateY(16px)',opacity:.2},{transform:'none',opacity:1}],{duration:420,easing:ease})));
   all('#pnum,#mnum,#tnum').forEach(n=>pop.observe(n,{childList:true}));
+}
+}
+</script>
+<script>
+{
+// React Bits style effects, written in plain JavaScript. Skipped when the visitor prefers less motion.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  // 1. Dot grid behind Contact: dots move away from the pointer and spring back
+  const foot=document.querySelector('footer'),cv=document.createElement('canvas'),cx=cv.getContext('2d');
+  cv.id='dots';cv.setAttribute('aria-hidden','true');foot.prepend(cv);
+  let dots=[],w=0,h=0,mx=-999,my=-999,raf=0,seen=false;
+  const paint=()=>{
+    cx.clearRect(0,0,w,h);let busy=false;
+    for(const d of dots){
+      const dx=d.x+d.ox-mx,dy=d.y+d.oy-my,far=Math.hypot(dx,dy)||1,near=Math.max(0,1-far/130);
+      d.vx=(d.vx+dx/far*near*1.5-d.ox*.07)*.84;d.vy=(d.vy+dy/far*near*1.5-d.oy*.07)*.84;
+      d.ox+=d.vx;d.oy+=d.vy;
+      const lift=Math.min(1,Math.hypot(d.ox,d.oy)/12);
+      if(Math.abs(d.vx)+Math.abs(d.vy)>.02)busy=true;
+      cx.fillStyle=lift>.12?'#ff4a1c':'#d4d4d4';
+      cx.beginPath();cx.arc(d.x+d.ox,d.y+d.oy,1.7+lift*2.6,0,7);cx.fill();
+    }
+    raf=busy&&seen?requestAnimationFrame(paint):0;
+  };
+  const wake=()=>{if(!raf&&seen)raf=requestAnimationFrame(paint)};
+  new ResizeObserver(()=>{
+    const k=Math.min(2,devicePixelRatio||1);w=foot.clientWidth;h=foot.clientHeight;cv.width=w*k;cv.height=h*k;cx.setTransform(k,0,0,k,0,0);
+    dots=[];for(let y=14;y<h;y+=30)for(let x=14;x<w;x+=30)dots.push({x,y,ox:0,oy:0,vx:0,vy:0});
+    if(!raf)paint();
+  }).observe(foot);
+  new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;wake()}).observe(foot);
+  const aim=e=>{const r=foot.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;wake()};
+  const away=()=>{mx=my=-999;wake()};
+  foot.addEventListener('pointermove',aim);foot.addEventListener('pointerleave',away);foot.addEventListener('pointercancel',away);
+  foot.addEventListener('pointerdown',e=>{
+    aim(e);
+    for(const d of dots){const dx=d.x-mx,dy=d.y-my,far=Math.hypot(dx,dy)||1,push=Math.max(0,1-far/260)*14;d.vx+=dx/far*push;d.vy+=dy/far*push}
+  });
+
+  // 2. Click spark: eight short lines fly out from the click
+  addEventListener('click',e=>{
+    if(!e.detail)return;
+    const s=document.createElement('div');s.className='spark';s.setAttribute('aria-hidden','true');s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+    s.innerHTML='<i></i>'.repeat(8);document.body.append(s);
+    const runs=[...s.children].map((l,i)=>l.animate([{transform:`rotate(${i*45}deg) translateY(-12px)`,opacity:1},{transform:`rotate(${i*45}deg) translateY(-40px) scaleY(.2)`,opacity:0}],{duration:460,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}));
+    runs[0].finished.finally(()=>s.remove());
+  });
 }
 }
 </script>
